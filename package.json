@@ -12,7 +12,7 @@
   "license": "MIT",
   "description": "Band website for BB and Barnfire",
   "devDependencies": {
-    "prettier": "3.5.3",
-    "vite": "6.3.3"
+    "prettier": "3.6.2",
+    "vite": "7.0.6"
   }
 }
