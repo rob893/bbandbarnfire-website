@@ -1,4 +1,7 @@
 dist/
+.astro/
 node_modules/
 coverage/
-compiled/
+package-lock.json
+.claude/
+.impeccable/

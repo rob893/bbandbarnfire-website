@@ -1,0 +1,1495 @@
+/*
+  Archivo at its widest and heaviest, cut down to two small fixed styles.
+  Upright is for signposts (headings, nav, product names); italic is the band's voice.
+*/
+@font-face {
+  font-family: 'Archivo Display';
+  src: url('../fonts/archivo-display-upright.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Archivo Display';
+  src: url('../fonts/archivo-display.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 900;
+  font-display: swap;
+}
+
+:root {
+  --lime: #66b032;
+  --black: #000;
+  --white: #fff;
+  --gray: #2c2c2c;
+  --soft: #c4c4c4;
+  --display: italic 900 1rem / 1 'Archivo Display', 'Arial Black', sans-serif;
+  --sign: 900 1rem / 1 'Archivo Display', 'Arial Black', sans-serif;
+  --gutter: 1.25rem;
+  --bar: 3.5rem;
+  --slant: -8deg;
+  --ink: url('../images/speckle.svg');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Archivo Variable', system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.55;
+  scroll-padding-top: var(--bar);
+  scrollbar-color: var(--gray) var(--black);
+  -webkit-text-size-adjust: 100%;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--black);
+}
+
+body,
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* The landing sticker and the cropped one in the footer both reach past the screen edge. */
+body {
+  overflow-x: clip;
+}
+
+ul {
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 4px;
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: -5rem;
+  left: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--white);
+  color: var(--black);
+}
+
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* Headings: marker underline, drawn three different ways */
+
+h2 {
+  --stroke: url('../images/stroke-1.svg');
+
+  width: fit-content;
+  margin: 0 -0.4rem 1.75rem;
+  padding: 0 0.4rem 0.12em;
+  background: var(--stroke) no-repeat left bottom / 100% 0.27em;
+  color: var(--lime);
+  font: var(--sign);
+  font-size: clamp(2.25rem, 12vw, 3rem);
+  text-transform: uppercase;
+}
+
+.videos h2,
+.merch h2 {
+  --stroke: url('../images/stroke-2.svg');
+}
+
+.shows h2,
+.booking h2 {
+  --stroke: url('../images/stroke-3.svg');
+}
+
+.music h2,
+.merch h2 {
+  margin-left: auto;
+}
+
+section {
+  position: relative;
+  padding: 4rem var(--gutter);
+}
+
+/* Buttons lean with the lettering; what's inside is set back upright */
+
+.button {
+  display: block;
+  width: fit-content;
+  margin-inline: 0.25rem;
+  padding: 1.125rem clamp(0.75rem, 4vw, 1.375rem);
+  background: var(--gray);
+  color: var(--white);
+  font: var(--display);
+  font-size: clamp(0.875rem, 4.2vw, 1.125rem);
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: skewX(var(--slant));
+}
+
+.button > span {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: skewX(calc(var(--slant) * -1));
+}
+
+.button.lime {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.button.white {
+  background: var(--white);
+  color: var(--black);
+}
+
+.button.outline {
+  background: var(--black);
+  box-shadow: inset 0 0 0 2px var(--white);
+}
+
+.button:active {
+  background: var(--white);
+  color: var(--black);
+}
+
+.button.white:active {
+  background: var(--gray);
+  color: var(--white);
+}
+
+/* Only with a real pointer: on touch screens hover sticks after a tap */
+@media (hover: hover) {
+  .button:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  /* Spotify keeps its lime, so it still leads when pointed at */
+  .button.lime:hover {
+    background: var(--lime);
+    box-shadow: inset 0 0 0 2px var(--white);
+  }
+
+  .button.white:hover {
+    background: var(--black);
+    box-shadow: inset 0 0 0 2px var(--white);
+    color: var(--white);
+  }
+
+  .booking a:hover,
+  .no-shows p a:hover {
+    color: var(--lime);
+  }
+
+  .video:hover .play,
+  .products a:hover img {
+    background: var(--white);
+  }
+}
+
+/* Header */
+
+.bar {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: grid;
+  grid-template: 100% / 1fr auto 1fr;
+  align-items: center;
+  height: var(--bar);
+  padding-inline: calc(var(--gutter) - 0.625rem);
+  background: var(--black);
+  transition: background-color 0.2s;
+}
+
+.bar.at-top {
+  background-color: transparent;
+}
+
+/* Holds the middle of the bar until the small sticker drops in */
+.bar-word {
+  position: absolute;
+  left: 50%;
+  font: var(--display);
+  font-size: clamp(1.25rem, 6.2vw, 1.5rem);
+  transition: opacity 0.2s;
+  translate: -50%;
+}
+
+.bar:not(.over-hero) .bar-word {
+  opacity: 0;
+}
+
+.bar-logo {
+  grid-column: 2;
+  align-self: start;
+  width: 3.25rem;
+  margin-top: 0.125rem;
+  rotate: -5deg;
+  transition:
+    translate 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0.3s;
+}
+
+.over-hero .bar-logo {
+  visibility: hidden;
+  translate: 0 -140%;
+}
+
+.bar-nav,
+.bar .wide-only {
+  display: none;
+}
+
+.bar-links {
+  display: flex;
+  grid-column: 3;
+  justify-content: flex-end;
+}
+
+.bar-links a,
+.menu-button,
+.menu-close {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.menu-button,
+.menu-close {
+  gap: 0.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu-button span,
+.menu-close span {
+  width: 1.75rem;
+  height: 3px;
+  background: currentColor;
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0.375rem calc(var(--gutter) - 0.625rem) 1.5rem;
+  border: 0;
+  background: var(--black) url('../images/concrete.webp') center / cover;
+  color: var(--white);
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-close span {
+  grid-area: 1 / 1;
+  rotate: 45deg;
+}
+
+.menu-close span + span {
+  rotate: -45deg;
+}
+
+.menu nav {
+  display: grid;
+  margin-block: auto;
+  padding: 1rem 0.625rem;
+}
+
+.menu nav a {
+  padding-block: 0.5rem;
+  font: var(--sign);
+  font-size: clamp(2rem, 13vw, 3.25rem);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.menu .button {
+  width: auto;
+  margin-inline: 0.875rem;
+}
+
+.menu-socials {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+.menu-socials a {
+  padding: 0.75rem;
+}
+
+.menu nav a:is(:hover, :active),
+.menu-socials a:hover,
+.bar-nav a:hover,
+.bar-links a:hover {
+  color: var(--lime);
+}
+
+/* Hero: the photo breaks up into the page through the ink speckle on the logo */
+
+.hero {
+  --photo: clamp(22rem, 46svh + 2.25rem, 26.5rem);
+
+  position: relative;
+  margin-top: calc(var(--bar) * -1);
+}
+
+/* Keeps the bar readable where it crosses the stage lights */
+.hero::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 7rem;
+  background: linear-gradient(rgb(0 0 0 / 0.9) 30%, transparent);
+}
+
+.hero picture {
+  display: block;
+  height: var(--photo);
+  overflow: hidden;
+}
+
+/* Taller than its frame, so phones get faces and denim instead of black T-shirts */
+.hero picture img {
+  width: 100%;
+  height: 122%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3.6rem;
+  background:
+    var(--ink) repeat-x left bottom / auto 2.6rem,
+    var(--ink) repeat-x 4rem bottom / auto 100%;
+}
+
+.hero h1 {
+  position: absolute;
+  z-index: 1;
+  bottom: -4.75rem;
+  left: 0.625rem;
+  width: clamp(7.5rem, 40vw, 10rem);
+  rotate: -8deg;
+  animation: slap 0.4s 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes slap {
+  from {
+    opacity: 0;
+    scale: 1.7;
+    rotate: -26deg;
+  }
+}
+
+/* Music */
+
+.music {
+  padding-block: 1.25rem 3.5rem;
+}
+
+.music h2 {
+  position: relative;
+  margin-bottom: 1.125rem;
+}
+
+.listen,
+.follow {
+  display: grid;
+  gap: 0.5rem;
+  margin-inline: 0.25rem;
+}
+
+.listen {
+  grid-template-columns: 5fr 4fr;
+}
+
+.listen li:first-child {
+  grid-column: 1 / -1;
+}
+
+.listen .button,
+.follow .button {
+  display: grid;
+  width: auto;
+  height: 3.5rem;
+  margin: 0;
+  padding: 0 clamp(0.5rem, 3vw, 1.25rem);
+  place-content: center;
+}
+
+.listen .button {
+  padding-inline: 0.25rem;
+  font-size: clamp(0.6875rem, 3.7vw, 1.125rem);
+}
+
+.listen .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.listen .button > span {
+  gap: 0.5rem;
+}
+
+.listen li:first-child .button {
+  height: 4.25rem;
+  font-size: 2rem;
+}
+
+.listen li:first-child .icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.follow {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 0.5rem;
+}
+
+.follow .button {
+  height: 4.375rem;
+  font:
+    650 0.8125rem / 1 'Archivo Variable',
+    system-ui,
+    sans-serif;
+  text-transform: none;
+}
+
+.follow .button > span {
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Videos: edge to edge */
+
+.videos {
+  padding-block: 0 4rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.video-list {
+  display: grid;
+  gap: 2rem;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.video {
+  position: relative;
+  display: block;
+}
+
+/* Makes the title below tappable too, while keeping it on screen once the video plays */
+.video::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 -3rem;
+}
+
+.video img,
+.video-frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: grid;
+  place-content: center;
+  width: 6rem;
+  height: 3.75rem;
+  background: var(--lime);
+  color: var(--black);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.55rem) 100%, 0 100%);
+}
+
+.play .icon {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.video:focus-visible {
+  outline-offset: -3px;
+}
+
+.videos h3 {
+  padding: 0.875rem var(--gutter) 0;
+  font: var(--display);
+  font-size: 1.75rem;
+}
+
+/* Shows: the crowd at full brightness, the dates on plain black below */
+
+.shows {
+  padding-block: 0 2rem;
+}
+
+.crowd {
+  position: relative;
+  margin-inline: calc(var(--gutter) * -1);
+}
+
+.crowd img {
+  width: 100%;
+  height: min(45svh, 100vw);
+  object-fit: cover;
+  object-position: 51% 0;
+}
+
+.crowd::after {
+  content: '';
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, var(--black));
+}
+
+.shows h2 {
+  position: relative;
+  margin-top: -0.7em;
+}
+
+.no-shows {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.no-shows[hidden] {
+  display: none;
+}
+
+.no-shows .button {
+  padding-inline: 0.75rem;
+  font-size: min(4vw, 1.125rem);
+  white-space: nowrap;
+}
+
+.no-shows .button > span {
+  gap: 0.5rem;
+}
+
+.no-shows p {
+  font-size: 1.1875rem;
+}
+
+.no-shows p a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-weight: 700;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.show-list li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-block: 1.375rem;
+}
+
+.show-list li + li {
+  border-top: 2px solid var(--white);
+}
+
+.show-list li:first-child {
+  padding-top: 0;
+}
+
+.show-list time {
+  font: var(--sign);
+  font-size: clamp(1.5rem, 8vw, 2.5rem);
+  white-space: nowrap;
+}
+
+.show-list .button {
+  padding-inline: 0.75rem;
+  font-size: clamp(0.6875rem, 3.5vw, 1.125rem);
+}
+
+/* Date and tickets share a row on phones, with the venue under them */
+.show-list div {
+  grid-row: 2;
+  grid-column: 1 / -1;
+}
+
+.show-list div > * {
+  display: block;
+}
+
+.show-list strong {
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+/* About */
+
+.about {
+  padding-block: 4rem 0;
+}
+
+/* Too wide for a phone in one piece on purpose: it breaks into "y'all" and "ternative" */
+.quote {
+  margin-left: -0.04em;
+  font: var(--display);
+  font-size: min(14vw, 5.5rem);
+  line-height: 1.02;
+}
+
+.bio {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.75rem;
+  font-size: 1.0625rem;
+}
+
+.members {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 3rem calc(var(--gutter) * -1) 0;
+}
+
+.members li {
+  position: relative;
+  grid-column: 1 / -1;
+}
+
+.members li:is(:nth-child(2), :nth-child(3)) {
+  grid-column: auto;
+}
+
+.members img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+}
+
+.members li:is(:nth-child(2), :nth-child(3)) img {
+  aspect-ratio: 2 / 3;
+}
+
+.members div {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 7rem var(--gutter) 1.125rem;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.85) 50%);
+}
+
+/* Clear of the concrete that eats into the last photo */
+.members li:last-child div {
+  padding-bottom: 4.75rem;
+}
+
+.members h3 {
+  color: var(--lime);
+  font: var(--display);
+  font-size: clamp(2.5rem, 13vw, 3.5rem);
+  line-height: 0.95;
+}
+
+.members h3 span {
+  display: block;
+}
+
+.members p {
+  margin-top: 0.375rem;
+  font-weight: 600;
+}
+
+.members li:is(:nth-child(2), :nth-child(3)) div {
+  padding-inline: 0.875rem;
+}
+
+.members li:is(:nth-child(2), :nth-child(3)) h3 {
+  font-size: clamp(1.5rem, 7.2vw, 2rem);
+}
+
+/* Merch: concrete from the logo artwork, its ragged edge eating into the band photos */
+
+.merch {
+  margin-top: -4rem;
+  padding-block: 7rem 5.5rem;
+  scroll-margin-top: -5rem;
+  isolation: isolate;
+}
+
+.merch::before,
+.merch::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 -1px;
+  height: 4rem;
+  background: var(--ink) repeat-x left bottom / auto 100%;
+}
+
+.merch::before {
+  inset: 0;
+  height: auto;
+  background: url('../images/concrete.webp') center / cover;
+  filter: brightness(1.3);
+  mask:
+    var(--ink) repeat-x left top / auto 4rem,
+    linear-gradient(#000 0 0) no-repeat left bottom / 100% calc(100% - 3.9rem);
+}
+
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 0.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.products a {
+  display: block;
+  text-decoration: none;
+}
+
+.products img {
+  width: 100%;
+  margin-bottom: 0.875rem;
+  padding: 6%;
+  background: var(--lime);
+}
+
+.products strong,
+.products span {
+  display: block;
+}
+
+.products strong {
+  font: var(--sign);
+  font-size: clamp(0.9375rem, 4.6vw, 1.25rem);
+}
+
+.products span {
+  margin-top: 0.375rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.products span + span {
+  color: var(--soft);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+/* Booking and sign-off */
+
+.booking {
+  padding-block: 3.5rem 4rem;
+  scroll-margin-top: -2rem;
+}
+
+.booking p {
+  max-width: 34rem;
+  margin-bottom: 1.25rem;
+  font-size: 1.125rem;
+}
+
+.booking a {
+  display: inline-block;
+  padding-block: 0.6rem;
+  font-size: min(5.7vw, 2.25rem);
+  font-weight: 750;
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+footer {
+  overflow: clip;
+  padding: 0 var(--gutter) 1.5rem;
+}
+
+footer .button {
+  display: grid;
+  place-content: center;
+  width: auto;
+  height: 4.25rem;
+  padding: 0;
+  font-size: clamp(1rem, 5vw, 1.75rem);
+  white-space: nowrap;
+}
+
+footer .icon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.sign-off {
+  position: relative;
+  padding-block: 2.5rem 3.5rem;
+}
+
+.sign-off img {
+  position: absolute;
+  top: 1.25rem;
+  right: -8.75rem;
+  width: 16.25rem;
+  max-width: none;
+  rotate: 9deg;
+}
+
+/* Keeps the links tappable where the sticker reaches them */
+.sign-off ul {
+  position: relative;
+  z-index: 1;
+}
+
+.sign-off a {
+  display: inline-block;
+  padding-block: 0.55rem;
+  font: var(--display);
+  font-size: clamp(1.5rem, 7.2vw, 2.75rem);
+  text-decoration-color: var(--lime);
+  text-decoration-thickness: 0.1em;
+  text-transform: uppercase;
+  text-underline-offset: 0.16em;
+}
+
+.sign-off a:hover {
+  color: var(--lime);
+}
+
+/* Phones crop the photo just above a forearm; this hides the sliver that would peek through the ink */
+@media (max-width: 699px) {
+  .hero picture::after {
+    content: '';
+    position: absolute;
+    inset: auto 30% 0 0;
+    height: 1.25rem;
+    background: linear-gradient(90deg, var(--black) 85%, transparent);
+  }
+}
+
+@media (max-width: 359px) {
+  .sign-off img {
+    right: -10.75rem;
+  }
+}
+
+@media (min-width: 700px) {
+  .hero {
+    --photo: min(66.7vw, 70svh);
+  }
+
+  .hero picture img {
+    height: 100%;
+    object-position: 50% 10%;
+  }
+
+  .no-shows .button {
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .listen {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .listen li:first-child {
+    grid-column: auto;
+  }
+
+  .listen .button,
+  .listen li:first-child .button {
+    height: 4.5rem;
+  }
+
+  .listen .button {
+    font-size: 1.9vw;
+  }
+
+  .follow .button {
+    height: 3.5rem;
+    font-size: 1rem;
+  }
+
+  .follow .button > span {
+    flex-direction: row;
+  }
+
+  .video-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .show-list li {
+    grid-template-columns: 12rem 1fr auto;
+  }
+
+  .show-list div {
+    grid-area: auto;
+  }
+
+  .no-shows {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .quote {
+    font-size: min(9.5vw, 4.5rem);
+  }
+
+  .members {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .members li {
+    grid-column: auto;
+  }
+
+  .members li img,
+  .members li:is(:nth-child(2), :nth-child(3)) img {
+    aspect-ratio: 5 / 8;
+  }
+
+  .members li div,
+  .members li:is(:nth-child(2), :nth-child(3)) div {
+    padding-inline: clamp(0.75rem, 1.5vw, 1.5rem);
+    padding-bottom: 4.75rem;
+  }
+
+  .members li:first-child div {
+    padding-left: var(--gutter);
+  }
+
+  .members li h3,
+  .members li:is(:nth-child(2), :nth-child(3)) h3 {
+    font-size: 3.1vw;
+  }
+
+  .products {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .products strong {
+    font-size: clamp(0.875rem, 1.6vw, 1.5rem);
+  }
+}
+
+/* Phones held sideways */
+@media (max-width: 1023px) and (max-height: 480px) {
+  .hero {
+    --photo: 17rem;
+  }
+
+  .hero picture img {
+    height: calc(100% + 1rem);
+    object-position: 50% 12%;
+  }
+
+  .hero h1 {
+    bottom: -0.75rem;
+    width: 7.5rem;
+  }
+
+  .music h2 {
+    margin-block: -2.5rem 0.75rem;
+  }
+
+  .listen .button,
+  .listen li:first-child .button {
+    height: 3.5rem;
+  }
+}
+
+/*
+  Desktop stays calm: a centred column, headings in a rail on the left, content beside them.
+  Only the band photo at the top runs wide.
+*/
+@media (min-width: 1024px) {
+  :root {
+    --gutter: max(4vw, (100vw - 76rem) / 2);
+    --rail: clamp(13.5rem, 22vw, 17rem);
+    --content: calc(var(--rail) + 2rem);
+    --bar: 4.5rem;
+  }
+
+  h2,
+  .merch h2 {
+    margin: 0 -0.4rem;
+    font-size: clamp(2rem, 3.2vw, 2.5rem);
+  }
+
+  section {
+    padding-block: 8rem;
+  }
+
+  .videos,
+  .shows,
+  .about,
+  .merch,
+  .booking,
+  footer {
+    display: grid;
+    grid-template-columns: var(--rail) 1fr;
+    align-items: start;
+    column-gap: 2rem;
+  }
+
+  .button {
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+  }
+
+  .bar {
+    grid-template-columns: auto 1fr auto;
+    padding-inline: var(--gutter);
+  }
+
+  .menu-button,
+  .bar-word {
+    display: none;
+  }
+
+  .bar-nav {
+    display: flex;
+    grid-column: 1;
+    gap: 1.375rem;
+  }
+
+  .bar-nav a {
+    padding-block: 0.875rem;
+    font: var(--sign);
+    font-size: 0.875rem;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .bar-logo {
+    justify-self: center;
+    width: 4.25rem;
+  }
+
+  .bar .wide-only {
+    display: grid;
+  }
+
+  .bar-links {
+    margin-right: -0.625rem;
+  }
+
+  .bar-links .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .hero {
+    --photo: clamp(24rem, 64svh, min(36rem, 41vw));
+  }
+
+  /* The room behind the band is dark enough to melt into the page on both sides */
+  .hero picture {
+    position: relative;
+    max-width: min(84rem, var(--photo) * 2.4);
+    margin-inline: auto;
+    mask: linear-gradient(90deg, transparent, #000 12%, #000 94%, transparent);
+  }
+
+  .hero picture img {
+    height: 100%;
+    object-position: 50% 5%;
+  }
+
+  /* Hides a scrap of forearm that would show between the sticker and the T-shirt */
+  .hero picture::after {
+    content: '';
+    position: absolute;
+    bottom: -13%;
+    left: 10%;
+    width: 18%;
+    height: 39%;
+    background: radial-gradient(closest-side, var(--black) 55%, transparent);
+  }
+
+  .hero h1 {
+    bottom: -7.5rem;
+    left: calc(var(--gutter) - 0.25rem);
+    width: 13rem;
+  }
+
+  .music {
+    padding: 2rem var(--gutter) 5rem calc(var(--gutter) + var(--content));
+    scroll-margin-top: 8.75rem;
+  }
+
+  /* The bar is always in view, so tabbing through it shouldn't scroll the page */
+  .bar a {
+    scroll-margin-top: calc(var(--bar) * -1);
+  }
+
+  .music h2 {
+    margin: 0 -0.4rem 1.5rem auto;
+  }
+
+  .listen {
+    grid-template-columns: 4fr 3fr 3fr;
+  }
+
+  .listen .button,
+  .listen li:first-child .button {
+    height: 3.5rem;
+    font-size: clamp(0.875rem, 1.3vw, 1.125rem);
+  }
+
+  .listen li:first-child .button {
+    font-size: 1.5rem;
+  }
+
+  .listen li:first-child .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .follow {
+    margin-top: 1rem;
+  }
+
+  .follow .button {
+    height: 2.75rem;
+    font: var(--display);
+    font-size: 0.9375rem;
+    text-transform: uppercase;
+  }
+
+  .follow .icon {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .videos {
+    padding-block: 2rem 9rem;
+    scroll-margin-top: 1rem;
+  }
+
+  .video-list {
+    gap: 1.5rem;
+    margin: 0;
+  }
+
+  /* Small thumbnails, but whichever video is playing gets the full column */
+  .video-list li:has(.video-frame) {
+    grid-column: 1 / -1;
+    order: -1;
+  }
+
+  .video-frame {
+    scroll-margin-block: 1.5rem;
+  }
+
+  .videos h2,
+  .merch h2 {
+    margin-top: -0.15em;
+  }
+
+  .play {
+    width: 4.5rem;
+    height: 2.75rem;
+  }
+
+  .play .icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .videos h3 {
+    padding: 0.75rem 0 0;
+    font-size: 1.25rem;
+  }
+
+  .shows {
+    padding-block: 0 8rem;
+    scroll-margin-top: 3rem;
+  }
+
+  /* Melts into the page at the sides, like the photo at the top */
+  .crowd {
+    grid-area: 1 / 1 / 2 / -1;
+    margin: 0 max(-4rem, -1 * (var(--gutter) - 1rem));
+    mask: linear-gradient(90deg, transparent, #000 8%, #000 95%, transparent);
+  }
+
+  .crowd img {
+    height: auto;
+    aspect-ratio: 3.3 / 1;
+    object-position: 50% 12%;
+  }
+
+  .crowd::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: -1px 0 auto;
+    height: 2.5rem;
+    background: var(--ink) repeat-x left bottom / auto 2.6rem;
+    scale: -1;
+  }
+
+  .crowd::after {
+    inset: auto 0 -1px;
+    height: 2.6rem;
+    background: var(--ink) repeat-x left bottom / auto 100%;
+  }
+
+  .shows h2 {
+    grid-area: 2 / 1;
+    margin-top: 1.75rem;
+  }
+
+  .shows > div:last-child {
+    grid-column: 2;
+    margin-top: 1.75rem;
+  }
+
+  .no-shows p {
+    font-size: 1.0625rem;
+  }
+
+  .show-list li {
+    grid-template-columns: 10rem 1fr auto;
+  }
+
+  .show-list time {
+    font-size: 1.75rem;
+  }
+
+  .show-list strong {
+    font-size: 1.25rem;
+  }
+
+  .show-list .button {
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .about {
+    padding-block: 2rem 0;
+    scroll-margin-top: 1rem;
+  }
+
+  .quote,
+  .bio {
+    grid-column: 2;
+  }
+
+  .quote {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+  }
+
+  .bio {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .members {
+    grid-column: 1 / -1;
+    margin: 6rem 0 0;
+  }
+
+  .members li img,
+  .members li:is(:nth-child(2), :nth-child(3)) img {
+    aspect-ratio: 3 / 4;
+    filter: contrast(1.1) brightness(1.15);
+  }
+
+  .members li:nth-child(n) div {
+    padding-inline: 1.125rem;
+  }
+
+  .members li h3,
+  .members li:is(:nth-child(2), :nth-child(3)) h3 {
+    font-size: 1.5rem;
+  }
+
+  .members p {
+    font-size: 0.9375rem;
+  }
+
+  .merch {
+    grid-template-rows: auto 1fr;
+    padding-block: 12rem 9rem;
+    scroll-margin-top: -9rem;
+  }
+
+  /* A wide seamless cut of the same texture, so it stays sharp on big monitors */
+  .merch::before {
+    background: url('../images/concrete-wide.webp') 50% 0 / 103rem auto;
+  }
+
+  .products {
+    grid-area: 1 / 2 / 3 / 3;
+    gap: 1rem;
+    margin: 0;
+  }
+
+  .products strong {
+    font-size: clamp(0.8125rem, 1.25vw, 1.0625rem);
+  }
+
+  .merch .button {
+    grid-area: 2 / 1;
+    white-space: nowrap;
+    margin-top: 1.75rem;
+  }
+
+  .booking {
+    padding-block: 8rem 6rem;
+    scroll-margin-top: -5rem;
+  }
+
+  .booking a {
+    font-size: 1.5rem;
+  }
+
+  footer {
+    position: relative;
+    padding-block: 2rem 4rem;
+  }
+
+  footer > * {
+    grid-column: 2;
+  }
+
+  footer .button {
+    width: fit-content;
+    height: 3.5rem;
+    padding-inline: 1.5rem;
+    font-size: 1.125rem;
+  }
+
+  .sign-off {
+    position: static;
+    padding-block: 1.5rem 2rem;
+  }
+
+  .sign-off ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+  }
+
+  .sign-off a {
+    font-size: 1.125rem;
+  }
+
+  .sign-off img {
+    top: 1rem;
+    right: auto;
+    left: var(--gutter);
+    width: 10rem;
+    rotate: -8deg;
+  }
+}
+
+/* Room for the small sticker in the true centre, clear of the nav */
+@media (min-width: 1280px) {
+  .bar {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .bar-nav {
+    gap: 1.125rem;
+  }
+}
+
+/* Everything is sized in rem, so big monitors get the same layout a little larger, not stretched */
+@media (min-width: 2200px) {
+  html {
+    font-size: 112.5%;
+  }
+}
+
+@media (min-width: 3000px) {
+  html {
+    font-size: 150%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero h1 {
+    animation: none;
+  }
+
+  .bar,
+  .bar-word,
+  .bar-logo {
+    transition: none;
+  }
+}

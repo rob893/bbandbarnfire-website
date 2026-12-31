@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import shows from '../data/shows.json';
+import { socials } from '../data/links';
+
+const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+const upcoming = shows.filter(s => s.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const format = (date: string, options: Intl.DateTimeFormatOptions) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+const instagram = socials.find(s => s.name === 'Instagram')!.url;
+---
+
+<ul class="show-list" hidden={!upcoming.length}>
+  {upcoming.map(s => (
+    <li data-date={s.date}>
+      <time datetime={s.date}>{format(s.date, { month: 'short', day: 'numeric' })}</time>
+      <div>
+        <strong>{s.venue}</strong>
+        <span>{s.city}</span>
+        <span>
+          {format(s.date, { weekday: 'long' })}, {s.time}
+        </span>
+      </div>
+      <a class="button lime" href={s.url} target="_blank" rel="noopener">
+        <span>{s.linkText}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+<div class="no-shows" hidden={upcoming.length > 0}>
+  <a class="button lime" href={instagram} target="_blank" rel="noopener">
+    <span>
+      <Icon name="instagram" />
+      Follow for new dates
+    </span>
+  </a>
+  <p>
+    Nothing booked right now. Want us at your place? <a href="#booking">Book the band</a>
+  </p>
+</div>
+
+<script>
+  // The page is only rebuilt on deploy, so drop shows that have passed since then.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const list = document.querySelector<HTMLUListElement>('.show-list')!;
+  list.querySelectorAll<HTMLLIElement>('[data-date]').forEach(li => li.dataset.date! < today && li.remove());
+  if (!list.children.length) {
+    list.hidden = true;
+    document.querySelector<HTMLElement>('.no-shows')!.hidden = false;
+  }
+</script>

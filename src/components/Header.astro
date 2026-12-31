@@ -1,0 +1,86 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import sticker from '../images/sticker.webp';
+import { sections, socials, spotify } from '../data/links';
+---
+
+<header class="bar">
+  <button class="menu-button" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu">
+    <span></span>
+    <span></span>
+  </button>
+  <nav class="bar-nav" aria-label="Page sections">
+    {sections.map(s => (
+      <a href={`#${s.id}`}>{s.label}</a>
+    ))}
+  </nav>
+  <span class="bar-word" aria-hidden="true">
+    y’allternative
+  </span>
+  <a class="bar-logo" href="#top">
+    <Image
+      src={sticker}
+      alt="Know Ones, back to top"
+      widths={[68, 136, 204]}
+      sizes="(min-width: 1024px) 136px, 68px"
+      loading="eager"
+    />
+  </a>
+  <div class="bar-links">
+    <a href={spotify} target="_blank" rel="noopener" aria-label="Know Ones on Spotify">
+      <Icon name="spotify" />
+    </a>
+    {socials.map(s => (
+      <a class="wide-only" href={s.url} target="_blank" rel="noopener" aria-label={`Know Ones on ${s.name}`}>
+        <Icon name={s.icon} />
+      </a>
+    ))}
+  </div>
+</header>
+<script is:inline>
+  // Set before first paint: see-through over the photo, and the small sticker waits for the big one to leave.
+  document.querySelector('.bar').classList.add('at-top', 'over-hero');
+</script>
+
+<dialog id="menu" class="menu" aria-label="Menu">
+  <button class="menu-close" type="button" aria-label="Close menu">
+    <span></span>
+    <span></span>
+  </button>
+  <nav aria-label="Page sections">
+    {sections.map(s => (
+      <a href={`#${s.id}`}>{s.label}</a>
+    ))}
+  </nav>
+  <a class="button lime" href={spotify} target="_blank" rel="noopener">
+    <span>
+      <Icon name="spotify" />
+      Listen on Spotify
+    </span>
+  </a>
+  <div class="menu-socials">
+    {socials.map(s => (
+      <a href={s.url} target="_blank" rel="noopener" aria-label={`Know Ones on ${s.name}`}>
+        <Icon name={s.icon} />
+      </a>
+    ))}
+  </div>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('#menu')!;
+  document.querySelector('.menu-button')!.addEventListener('click', () => menu.showModal());
+  menu.querySelector('.menu-close')!.addEventListener('click', () => menu.close());
+  menu.querySelectorAll('nav a').forEach(a => a.addEventListener('click', () => menu.close()));
+  // The bar has its own nav on wide screens, so don't leave the overlay open after a resize or rotation.
+  matchMedia('(min-width: 1024px)').addEventListener('change', e => e.matches && menu.close());
+
+  const bar = document.querySelector('.bar')!;
+  const fillBar = () => bar.classList.toggle('at-top', scrollY < 24);
+  addEventListener('scroll', fillBar, { passive: true });
+  fillBar();
+  new IntersectionObserver(([entry]) => bar.classList.toggle('over-hero', entry!.isIntersecting), {
+    rootMargin: '-64px 0px 0px'
+  }).observe(document.querySelector('.hero h1')!);
+</script>

@@ -1,0 +1,257 @@
+---
+import '@fontsource-variable/archivo/wght.css';
+import '../styles/global.css';
+import { Image, Picture } from 'astro:assets';
+import displayFont from '../fonts/archivo-display.woff2?url';
+import signFont from '../fonts/archivo-display-upright.woff2?url';
+import Header from '../components/Header.astro';
+import Icon from '../components/Icon.astro';
+import Shows from '../components/Shows.astro';
+import Videos from '../components/Videos.astro';
+import merch from '../data/merch.json';
+import { appleMusic, bookingCc, bookingEmail, shop, socials, spotify, youtube } from '../data/links';
+import band from '../images/band.jpg';
+import crowd from '../images/crowd.jpg';
+import sticker from '../images/sticker.webp';
+import brandon from '../images/members/brandon.jpg';
+import rob from '../images/members/rob.jpg';
+import abe from '../images/members/abe.jpg';
+import tony from '../images/members/tony.jpg';
+
+const description =
+  "Know Ones is a y'allternative band from Marietta, Georgia, mixing pop, rock, pop punk and country. Listen, watch the videos and book the band.";
+const members = [
+  { name: 'Brandon Barker', role: 'Vocals and guitar', image: brandon },
+  { name: 'Rob Herber', role: 'Lead guitar', image: rob },
+  { name: 'Abe Powell', role: 'Bass', image: abe },
+  { name: 'Tony Geertgens', role: 'Drums', image: tony }
+];
+const merchImages = import.meta.glob<{ default: ImageMetadata }>('../images/merch/*.{jpg,png,webp}', { eager: true });
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'MusicGroup',
+  name: 'Know Ones',
+  url: Astro.site,
+  image: new URL('/og.jpg', Astro.site),
+  foundingDate: '2022',
+  foundingLocation: 'Marietta, Georgia',
+  genre: ['Rock', 'Pop punk', 'Country'],
+  member: members.map(m => ({ '@type': 'Person', name: m.name })),
+  sameAs: [spotify, appleMusic, ...socials.map(s => s.url)]
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Know Ones | Y'allternative from Marietta, GA</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="canonical" href={Astro.site} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={signFont} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Know Ones" />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.site} />
+    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body id="top">
+    <a class="skip" href="#music">
+      Skip to music
+    </a>
+    <Header />
+
+    <main>
+      <div class="hero">
+        <Picture
+          src={band}
+          formats={['avif', 'webp']}
+          widths={[800, 1200, 1600, 1800, 2304]}
+          sizes="(min-width: 3000px) 2016px, (min-width: 2200px) 1512px, (min-width: 1024px) 1344px, 150vw"
+          quality={60}
+          alt="The four members of Know Ones together at a show"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <h1>
+          <Image
+            src={sticker}
+            alt="Know Ones"
+            widths={[200, 400, 600]}
+            sizes="(min-width: 1024px) 208px, 160px"
+            loading="eager"
+          />
+        </h1>
+      </div>
+
+      <section id="music" class="music">
+        <h2>Music</h2>
+        <ul class="listen">
+          <li>
+            <a class="button lime" href={spotify} target="_blank" rel="noopener">
+              <span>
+                <Icon name="spotify" />
+                <span class="sr-only">Listen on </span>Spotify
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="button white" href={appleMusic} target="_blank" rel="noopener">
+              <span>
+                <Icon name="apple" />
+                <span class="sr-only">Listen on </span>Apple Music
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="button white" href={youtube} target="_blank" rel="noopener">
+              <span>
+                <Icon name="youtube" />
+                <span class="sr-only">Watch on </span>YouTube
+              </span>
+            </a>
+          </li>
+        </ul>
+        <ul class="follow">
+          {socials
+            .filter(s => s.name !== 'YouTube')
+            .map(s => (
+              <li>
+                <a class="button outline" href={s.url} target="_blank" rel="noopener">
+                  <span>
+                    <Icon name={s.icon} />
+                    {s.name}
+                  </span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </section>
+
+      <section id="videos" class="videos">
+        <h2>Videos</h2>
+        <Videos />
+      </section>
+
+      <section id="shows" class="shows">
+        <div class="crowd">
+          <Image
+            src={crowd}
+            alt="Brandon Barker singing to a crowd with their hands in the air, Rob Herber beside on guitar"
+            widths={[900, 1500, 2400]}
+            sizes="(min-width: 3000px) 2016px, (min-width: 2200px) 1512px, (min-width: 1024px) 1344px, 190vw"
+            quality={65}
+          />
+        </div>
+        <h2>Shows</h2>
+        <div>
+          <Shows />
+        </div>
+      </section>
+
+      <section id="about" class="about">
+        <h2>About</h2>
+        <p class="quote">
+          We call it <br />
+          y’all&shy;ternative.
+        </p>
+        <div class="bio">
+          <p>
+            That’s pop, rock, pop punk and country in the same set, with funky time signatures and melodies that stick.
+            If you like Post Malone, A Day To Remember, Queens of the Stone Age, Foo Fighters, Hardy or Morgan Wallen,
+            you’ll hear a bit of each.
+          </p>
+          <p>
+            Know Ones started in Marietta, Georgia in 2022, when Brandon Barker set out to find the most talented and
+            chaotic people around. Today that’s Rob Herber on lead guitar, Abe Powell on bass and Tony Geertgens on
+            drums.
+          </p>
+        </div>
+        <ul class="members">
+          {members.map((m, i) => (
+            <li>
+              <Image
+                src={m.image}
+                alt=""
+                widths={[400, 540, 800, 1200]}
+                quality={65}
+                sizes={`(min-width: 3000px) 456px, (min-width: 1344px) 342px, (min-width: 700px) 25vw, ${i % 3 ? '50vw' : '100vw'}`}
+              />
+              <div>
+                <h3>
+                  {m.name.split(' ').map(part => (
+                    <span>{part} </span>
+                  ))}
+                </h3>
+                <p>{m.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="merch" class="merch">
+        <h2>Merch</h2>
+        <ul class="products">
+          {merch.map(p => (
+            <li>
+              <a href={p.url} target="_blank" rel="noopener">
+                <Image
+                  src={merchImages[`../images/merch/${p.image}`]!.default}
+                  alt=""
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 3000px) 336px, (min-width: 1024px) 252px, (min-width: 700px) 23vw, 46vw"
+                />
+                <strong>{p.name}</strong>
+                <span>{p.price}</span>
+                {p.note && <span>{p.note}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a class="button white" href={shop} target="_blank" rel="noopener">
+          <span>Shop all merch</span>
+        </a>
+      </section>
+
+      <section id="booking" class="booking">
+        <h2>Booking</h2>
+        <div>
+          <p>
+            We play Atlanta and the surrounding area, and we bring our own professional gear. Email us about a show:
+          </p>
+          <a href={`mailto:${bookingEmail}?cc=${bookingCc}`}>{bookingEmail}</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="button lime" href={spotify} target="_blank" rel="noopener">
+        <span>
+          <Icon name="spotify" />
+          Listen on Spotify
+        </span>
+      </a>
+      <div class="sign-off">
+        <ul>
+          {socials.map(s => (
+            <li>
+              <a href={s.url} target="_blank" rel="noopener">
+                {s.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <Image src={sticker} alt="" widths={[200, 400, 600]} sizes="(min-width: 1024px) 160px, 200px" />
+      </div>
+      <p>&copy; {new Date().getFullYear()} Know Ones</p>
+    </footer>
+  </body>
+</html>

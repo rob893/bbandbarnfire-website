@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Glitch Hoodie",
+    "note": "Limited edition",
+    "price": "$45",
+    "image": "glitch-hoodie.webp",
+    "url": "https://know-ones-shop.fourthwall.com/products/limited-edition-know-ones-glitch-hoodie"
+  },
+  {
+    "name": "Glitch Tee",
+    "note": "Limited edition",
+    "price": "$30",
+    "image": "glitch-tee.webp",
+    "url": "https://know-ones-shop.fourthwall.com/products/limited-edition-know-ones-glitch-tee"
+  },
+  {
+    "name": "Snapback",
+    "price": "$25",
+    "image": "snapback.webp",
+    "url": "https://know-ones-shop.fourthwall.com/products/black-and-white-know-ones-snapback"
+  },
+  {
+    "name": "Beanie",
+    "price": "$25",
+    "image": "beanie.webp",
+    "url": "https://know-ones-shop.fourthwall.com/products/b-n-w-know-ones-beanie"
+  }
+]

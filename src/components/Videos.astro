@@ -1,0 +1,57 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import senses from '../images/videos/senses.jpg';
+import somebodyElse from '../images/videos/somebody-else.jpg';
+
+const videos = [
+  { id: 'joHwCFzAouQ', title: 'Senses', image: senses, focus: '68% 50%' },
+  { id: '5wCmMTEbpds', title: 'Somebody Else', image: somebodyElse, focus: '50% 50%' }
+];
+---
+
+<ul class="video-list">
+  {videos.map(v => (
+    <li>
+      <a class="video" href={`https://www.youtube.com/watch?v=${v.id}`} data-video={v.id} data-title={v.title}>
+        <Image
+          src={v.image}
+          alt=""
+          widths={[480, 800, 1276]}
+          sizes="(min-width: 3000px) 666px, (min-width: 1024px) 500px, (min-width: 700px) 50vw, 100vw"
+          style={`object-position: ${v.focus}`}
+        />
+        <span class="play">
+          <Icon name="play" />
+        </span>
+        <span class="sr-only">Play the video for {v.title}</span>
+      </a>
+      <h3>{v.title}</h3>
+    </li>
+  ))}
+</ul>
+
+<script>
+  // The YouTube player is only loaded on tap; without JavaScript the links open YouTube.
+  // Starting one video puts the other back to its thumbnail, so two never play at once.
+  let closeOpenVideo = () => {};
+  document.querySelectorAll<HTMLAnchorElement>('a[data-video]').forEach(link =>
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      closeOpenVideo();
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+      frame.title = `${link.dataset.title} by Know Ones`;
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      frame.className = 'video-frame';
+      link.replaceWith(frame);
+      closeOpenVideo = () => frame.replaceWith(link);
+      frame.focus();
+      // On desktop the playing video moves to the top of the list, so bring it into view.
+      if (matchMedia('(min-width: 1024px)').matches) frame.scrollIntoView({ block: 'nearest' });
+    })
+  );
+</script>
