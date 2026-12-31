@@ -1382,9 +1382,16 @@ footer .icon {
     scroll-margin-top: -9rem;
   }
 
-  /* A wide seamless cut of the same texture, so it stays sharp on big monitors */
+  /* A wide seamless cut of the same texture, so it stays sharp on big monitors.
+     Reaches as far as the crowd photo and melts into the page the same way. */
   .merch::before {
+    inset-inline: max(var(--gutter) - 4rem, 1rem);
     background: url('../images/concrete-wide.webp') 50% 0 / 103rem auto;
+    mask:
+      linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+      var(--ink) repeat-x left top / auto 4rem,
+      linear-gradient(#000 0 0) no-repeat left bottom / 100% calc(100% - 3.9rem);
+    mask-composite: intersect, add, add;
   }
 
   .products {
