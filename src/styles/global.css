@@ -250,20 +250,6 @@ section {
   background-color: transparent;
 }
 
-/* Holds the middle of the bar until the small sticker drops in */
-.bar-word {
-  position: absolute;
-  left: 50%;
-  font: var(--display);
-  font-size: clamp(1.25rem, 6.2vw, 1.5rem);
-  transition: opacity 0.2s;
-  translate: -50%;
-}
-
-.bar:not(.over-hero) .bar-word {
-  opacity: 0;
-}
-
 .bar-logo {
   grid-column: 2;
   align-self: start;
@@ -1107,8 +1093,7 @@ footer .icon {
     padding-inline: var(--gutter);
   }
 
-  .menu-button,
-  .bar-word {
+  .menu-button {
     display: none;
   }
 
@@ -1495,7 +1480,6 @@ footer .icon {
   }
 
   .bar,
-  .bar-word,
   .bar-logo {
     transition: none;
   }
